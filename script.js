@@ -56,7 +56,7 @@ const certifications = [
     name: "JDLA Deep Learning for ENGINEER (E資格)",
     issuer: "日本ディープラーニング協会 (JDLA)",
     issuedOn: "2026",
-    imageUrl: "JDLA Deep Learning for ENGINEER 2026 #1.json",
+    imageUrl: "https://nlp.netlearning.co.jp/api/v1.0/openbadge/v2/Assertion/WGFKdHpoT25kT3FOWjFaWmhtYXc0dz09/image",
   },
 ];
 
