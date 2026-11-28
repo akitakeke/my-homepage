@@ -10,23 +10,36 @@
 // title は「問い・成果物」が伝わる表現にしてください。
 const works = [
   {
-    title: "準備中",
+    title: "Coming Soon",
     description:
-      "準備中",
-    tags: ["準備中", "準備中", "準備中"],
-    url: "https://github.com/asopasomaso114",
+      "現在、研究関連の解析コードやツール、プロジェクトを整理中です。公開までしばらくお待ちください。",
+    tags: ["In Preparation"],
+    url: "https://github.com/akitakeke",
   },
+];
 
+// ─── Publications (論文・プレプリント) データ ───────────────
+// 各オブジェクトが論文 1 件になります（新しい順）。
+const publications = [
+  {
+    title: "Application of Bayesian networks to reveal the response mechanisms of Pacific oysters' physical and chemical properties to coastal environmental variations",
+    authors: "Takeshi Akimoto, Hikaru Saito, Tingting Yue, Zhongcheng Wang, Yuji Hatakeyama, Munehiro Nomura, Megumu Fujibayashi, Takashi Sakamaki",
+    venue: "SSRN Electronic Journal · DOI: 10.2139/ssrn.7583703",
+    status: "Preprint",
+    date: "2026",
+    url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7583703",
+  },
 ];
 
 // ─── Presentations (学会発表) データ ────────────────────────
-// 各オブジェクトが学会発表 1 件になります。
+// 各オブジェクトが学会発表 1 件になります（新しい順）。
 const presentations = [
   {
-    title: "Environmental gradients and feed quality control pacific oyster growth in coastal japan",
-    conference: "The International Society for ECOLOGICAL MODELLING GLOBAL CONFERENCE 2025 (ISEM 2025)",
-    type: "Poster",
-    date: "2025",
+    title: "ベイジアンネットワークに基づく、マガキ成育・体組成に対する環境因子の影響の解析",
+    conference: "第60回 日本水環境学会年会",
+    type: "口頭発表およびポスター発表",
+    date: "2026",
+    award: "🏆 クリタ賞受賞",
   },
   {
     title: "Linking Coastal Environmental Drivers to Pacific Oyster Condition via Causal Analysis with Bayesian Networks",
@@ -35,11 +48,10 @@ const presentations = [
     date: "2026",
   },
   {
-    title: "ベイジアンネットワークに基づく、マガキ成育・体組成に対する環境因子の影響の解析",
-    conference: "第60回 日本水環境学会年会",
-    type: "口頭発表およびポスター発表",
-    date: "2026",
-    award: "🏆 クリタ賞受賞！！",
+    title: "Environmental gradients and feed quality control pacific oyster growth in coastal japan",
+    conference: "The International Society for ECOLOGICAL MODELLING GLOBAL CONFERENCE 2025 (ISEM 2025)",
+    type: "Poster",
+    date: "2025",
   },
 ];
 
@@ -103,13 +115,44 @@ function renderPresentations() {
   list.innerHTML = presentations
     .map(
       (p) => `
-    <li class="presentation-item">
+    <li class="presentation-item reveal">
       <span class="presentation-date">${escapeHtml(p.date)}</span>
       <div class="presentation-body">
         <p class="presentation-title">${escapeHtml(p.title)}</p>
         <p class="presentation-conference">${escapeHtml(p.conference)}</p>
-        <span class="tag presentation-type">${escapeHtml(p.type)}</span>
-        ${p.award ? `<span class="award-badge">${escapeHtml(p.award)}</span>` : ""}
+        <div class="presentation-meta">
+          <span class="tag presentation-type">${escapeHtml(p.type)}</span>
+          ${p.award ? `<span class="award-badge">${escapeHtml(p.award)}</span>` : ""}
+        </div>
+      </div>
+    </li>`
+    )
+    .join("");
+}
+
+/**
+ * Publications リストを生成して #publications-list に挿入
+ */
+function renderPublications() {
+  const list = document.getElementById("publications-list");
+  if (!list) return;
+
+  list.innerHTML = publications
+    .map(
+      (pub) => `
+    <li class="publication-item reveal">
+      <span class="presentation-date">${escapeHtml(pub.date)}</span>
+      <div class="presentation-body">
+        <p class="presentation-title">${escapeHtml(pub.title)}</p>
+        ${pub.authors ? `<p class="publication-authors">${escapeHtml(pub.authors)}</p>` : ""}
+        <p class="presentation-conference">${escapeHtml(pub.venue)}</p>
+        <div class="presentation-meta">
+          ${pub.status ? `<span class="tag presentation-type">${escapeHtml(pub.status)}</span>` : ""}
+          ${pub.url
+            ? `<a href="${escapeAttr(pub.url)}" class="publication-link" target="_blank" rel="noopener noreferrer">SSRN で読む</a>`
+            : ""
+          }
+        </div>
       </div>
     </li>`
     )
@@ -126,7 +169,7 @@ function renderCertifications() {
   grid.innerHTML = certifications
     .map(
       (c) => `
-    <div class="cert-card">
+    <div class="cert-card reveal">
       <img class="cert-badge-img" src="${escapeAttr(c.imageUrl)}" alt="${escapeAttr(c.name)} バッジ画像" loading="lazy" />
       <div class="cert-info">
         <p class="cert-name">${escapeHtml(c.name).replace(/\n/g, '<br>')}</p>
@@ -258,6 +301,19 @@ function initActiveNav() {
   sections.forEach((section) => observer.observe(section));
 }
 
+/**
+ * 工事中バナーの閉じるボタン
+ */
+function initBannerClose() {
+  const closeBtn = document.getElementById("uc-close");
+  if (!closeBtn) return;
+
+  closeBtn.addEventListener("click", () => {
+    const banner = closeBtn.closest(".under-construction-banner");
+    if (banner) banner.hidden = true;
+  });
+}
+
 // ============================================================
 //  初期化
 // ============================================================
@@ -265,7 +321,9 @@ function initActiveNav() {
 document.addEventListener("DOMContentLoaded", () => {
   renderWorks();
   renderPresentations();
+  renderPublications();
   renderCertifications();
+  initBannerClose();
   initMobileNav();
   initScrollReveal();
   initActiveNav();
