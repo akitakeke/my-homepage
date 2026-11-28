@@ -623,6 +623,25 @@ a:hover {
   font-size:   0.9rem;
 }
 
+.pub-group-heading {
+  font-family:    var(--font-serif);
+  font-size:      1.05rem;
+  font-weight:    600;
+  font-style:     italic;
+  color:          var(--color-primary);
+  letter-spacing: 0.02em;
+  margin-bottom:  16px;
+}
+
+.pub-group-heading .ja {
+  font-family: var(--font-sans);
+  font-style:  normal;
+  font-weight: 500;
+  font-size:   0.78rem;
+  color:       var(--color-on-surface-sub);
+  margin-left: 6px;
+}
+
 .publications-list {
   list-style:     none;
   max-width:      780px;
@@ -641,6 +660,27 @@ a:hover {
   padding:       24px;
   box-shadow:    0 0 32px rgba(7, 14, 26, 0.08);
   transition:    background var(--transition), box-shadow var(--transition);
+}
+
+.publication-item--preprint {
+  border-left: 3px solid var(--color-primary);
+}
+
+.publication-status-row {
+  margin-bottom: 8px;
+}
+
+.preprint-badge {
+  display:        inline-block;
+  font-family:    var(--font-sans);
+  font-size:      0.7rem;
+  font-weight:    700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color:          var(--color-on-primary);
+  background:     var(--color-primary);
+  padding:        3px 10px;
+  border-radius:  var(--radius-sm);
 }
 
 .publication-item:hover {

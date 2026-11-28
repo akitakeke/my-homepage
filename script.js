@@ -25,7 +25,8 @@ const publications = [
     title: "Application of Bayesian networks to reveal the response mechanisms of Pacific oysters' physical and chemical properties to coastal environmental variations",
     authors: "Takeshi Akimoto, Hikaru Saito, Tingting Yue, Zhongcheng Wang, Yuji Hatakeyama, Munehiro Nomura, Megumu Fujibayashi, Takashi Sakamaki",
     venue: "SSRN Electronic Journal · DOI: 10.2139/ssrn.7583703",
-    status: "Preprint",
+    status: "Preprint (Not Peer-Reviewed)",
+    isPreprint: true,
     date: "2026",
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7583703",
   },
@@ -140,16 +141,19 @@ function renderPublications() {
   list.innerHTML = publications
     .map(
       (pub) => `
-    <li class="publication-item reveal">
+    <li class="publication-item${pub.isPreprint ? " publication-item--preprint" : ""} reveal">
       <span class="presentation-date">${escapeHtml(pub.date)}</span>
       <div class="presentation-body">
+        ${pub.status
+          ? `<div class="publication-status-row"><span class="${pub.isPreprint ? "preprint-badge" : "tag presentation-type"}">${escapeHtml(pub.status)}</span></div>`
+          : ""
+        }
         <p class="presentation-title">${escapeHtml(pub.title)}</p>
         ${pub.authors ? `<p class="publication-authors">${escapeHtml(pub.authors)}</p>` : ""}
         <p class="presentation-conference">${escapeHtml(pub.venue)}</p>
         <div class="presentation-meta">
-          ${pub.status ? `<span class="tag presentation-type">${escapeHtml(pub.status)}</span>` : ""}
           ${pub.url
-            ? `<a href="${escapeAttr(pub.url)}" class="publication-link" target="_blank" rel="noopener noreferrer">SSRN で読む</a>`
+            ? `<a href="${escapeAttr(pub.url)}" class="publication-link" target="_blank" rel="noopener noreferrer">SSRN でプレプリントを読む</a>`
             : ""
           }
         </div>
