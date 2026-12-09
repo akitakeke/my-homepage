@@ -29,6 +29,17 @@ const publications = [
     isPreprint: true,
     date: "2026",
     url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7583703",
+    linkLabel: "SSRN でプレプリントを読む",
+  },
+  {
+    title: "Testing combined effects of environmental trace metals/arsenic and marine trophic status on the bioaccumulation in Pacific oysters: Insights from 22-site field samplings",
+    authors: "Zhongcheng Wang, Takeshi Akimoto, Tingting Yue, Yuji Hatakeyama, Chikako Maruo, Gissela Pascual, Megumu Fujibayashi, Takashi Sakamaki",
+    venue: "Marine Pollution Bulletin, Vol. 207, 116827 · DOI: 10.1016/j.marpolbul.2024.116827",
+    status: "Peer-Reviewed · Co-author (2nd)",
+    isPreprint: false,
+    date: "2024",
+    url: "https://doi.org/10.1016/j.marpolbul.2024.116827",
+    linkLabel: "DOI で論文を読む",
   },
 ];
 
@@ -132,15 +143,22 @@ function renderPresentations() {
 }
 
 /**
- * Publications リストを生成して #publications-list に挿入
+ * 著者リスト内の自分の名前を強調して HTML 文字列を返す
  */
-function renderPublications() {
-  const list = document.getElementById("publications-list");
-  if (!list) return;
+function formatAuthors(authors) {
+  return escapeHtml(authors).replace(
+    /Takeshi Akimoto/g,
+    '<strong class="author-self">Takeshi Akimoto</strong>'
+  );
+}
 
-  list.innerHTML = publications
-    .map(
-      (pub) => `
+/**
+ * 論文 1 件分の HTML を生成
+ */
+function renderPublicationItem(pub) {
+  const linkLabel =
+    pub.linkLabel || (pub.isPreprint ? "プレプリントを読む" : "論文を読む");
+  return `
     <li class="publication-item${pub.isPreprint ? " publication-item--preprint" : ""} reveal">
       <span class="presentation-date">${escapeHtml(pub.date)}</span>
       <div class="presentation-body">
@@ -149,18 +167,38 @@ function renderPublications() {
           : ""
         }
         <p class="presentation-title">${escapeHtml(pub.title)}</p>
-        ${pub.authors ? `<p class="publication-authors">${escapeHtml(pub.authors)}</p>` : ""}
+        ${pub.authors ? `<p class="publication-authors">${formatAuthors(pub.authors)}</p>` : ""}
         <p class="presentation-conference">${escapeHtml(pub.venue)}</p>
         <div class="presentation-meta">
           ${pub.url
-            ? `<a href="${escapeAttr(pub.url)}" class="publication-link" target="_blank" rel="noopener noreferrer">SSRN でプレプリントを読む</a>`
+            ? `<a href="${escapeAttr(pub.url)}" class="publication-link" target="_blank" rel="noopener noreferrer">${escapeHtml(linkLabel)}</a>`
             : ""
           }
         </div>
       </div>
-    </li>`
-    )
-    .join("");
+    </li>`;
+}
+
+/**
+ * Publications リストを生成して #peer-reviewed-list / #preprints-list に挿入
+ */
+function renderPublications() {
+  const peerReviewedList = document.getElementById("peer-reviewed-list");
+  const preprintsList = document.getElementById("preprints-list");
+
+  if (peerReviewedList) {
+    peerReviewedList.innerHTML = publications
+      .filter((pub) => !pub.isPreprint)
+      .map(renderPublicationItem)
+      .join("");
+  }
+
+  if (preprintsList) {
+    preprintsList.innerHTML = publications
+      .filter((pub) => pub.isPreprint)
+      .map(renderPublicationItem)
+      .join("");
+  }
 }
 
 /**

@@ -696,6 +696,12 @@ a:hover {
   margin-bottom: 4px;
 }
 
+.publication-authors .author-self {
+  font-weight:           700;
+  text-decoration:       underline;
+  text-underline-offset: 3px;
+}
+
 .publication-link {
   font-family:    var(--font-sans);
   font-size:      0.74rem;
