@@ -68,8 +68,14 @@ const presentations = [
 ];
 
 // ─── Certifications (デジタルバッジ) データ ────────────────────────────
-// Open Badges v2 JSON ファイルからのデータ
+// Open Badges v2 / v3 データ
 const certifications = [
+  {
+    name: "JDLA Deep Learning for GENERAL (G検定)",
+    issuer: "日本ディープラーニング協会 (JDLA)",
+    issuedOn: "2026-12-14",
+    imageUrl: "https://walletapi.openbadge.net/ob3standard/achievements/6337eb86-e433-87a9-896b-01a25376c7e6/image",
+  },
   {
     name: "高度情報人材MCプログラム\nAdvanced Information Leader MC Program",
     issuer: "netlearning.co.jp",
