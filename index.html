@@ -5,263 +5,276 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- SEO -->
-  <title>秋元健史(Akimoto Takeshi) — Researcher Portfolio</title>
-  <meta name="description" content="秋元健史の研究活動記録ページ。沿岸環境・因果探索・データサイエンス分野を融合した研究を行っています">
+  <title>秋元 健史 (Akimoto Takeshi)</title>
+  <meta name="description" content="秋元健史（東北大学・博士課程）のホームページ。沿岸・湿地における環境と生物のつながり・環境生態系管理、因果探索・統計モデリングに関する研究分野と、論文・学会発表などの活動を掲載しています。">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://takeshi-akimoto.com/">
 
   <!-- OGP -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="秋元健史(Akimoto Takeshi) — Researcher Portfolio">
-  <meta property="og:description" content="沿岸環境・因果探索・データサイエンス分野を融合した研究を行っています">
+  <meta property="og:title" content="秋元 健史 (Akimoto Takeshi)">
+  <meta property="og:description" content="秋元健史（東北大学・博士課程）のホームページ。沿岸・湿地における環境と生物のつながり・環境生態系管理、因果探索・統計モデリングに関する研究分野と、論文・学会発表などの活動を掲載しています。">
   <meta property="og:url" content="https://takeshi-akimoto.com/">
   <meta property="og:image" content="https://takeshi-akimoto.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="秋元 健史 / Akimoto Takeshi のホームページ">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="秋元健史(Akimoto Takeshi) — Researcher Portfolio">
-  <meta name="twitter:description" content="沿岸環境・因果探索・データサイエンス分野を融合した研究を行っています">
+  <meta name="twitter:title" content="秋元 健史 (Akimoto Takeshi)">
+  <meta name="twitter:description" content="秋元健史（東北大学・博士課程）のホームページ。沿岸・湿地における環境と生物のつながり・環境生態系管理、因果探索・統計モデリングに関する研究分野と、論文・学会発表などの活動を掲載しています。">
   <meta name="twitter:image" content="https://takeshi-akimoto.com/og-image.png">
+  <meta name="twitter:image:alt" content="秋元 健史 / Akimoto Takeshi のホームページ">
 
-  <!-- Favicon -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
+  <a href="#main" class="skip-link">本文へ移動</a>
 
-  <!-- ===== Under Construction Banner ===== -->
-  <div class="under-construction-banner" role="status" aria-live="polite">
-    <span class="uc-icon" aria-hidden="true">🚧</span>
-    <div class="uc-text">
-      <p class="uc-en">This site is still under construction — thanks for your patience!
-        You can reach me via the <a href="#contact">Google Form at the bottom of the page</a>.</p>
-      <p class="uc-ja">このサイトはまだ制作中です。しばらくお待ちください！
-        ご連絡は<a href="#contact">ページ最下部の Google フォーム</a>からどうぞ。</p>
-    </div>
-    <button id="uc-close" class="uc-close" type="button" aria-label="バナーを閉じる">✕</button>
-  </div>
-
-  <!-- Skip Link -->
-  <a href="#main" class="skip-link">メインコンテンツへ</a>
-
-  <!-- ===== Header / Nav ===== -->
-  <header class="site-header" role="banner">
-    <div class="header-inner">
-      <a href="#" class="site-logo" aria-label="トップへ戻る">Akimoto</a>
-
-      <!-- Desktop Nav -->
-      <nav class="nav-desktop" aria-label="メインナビゲーション">
-        <ul class="nav-list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#presentations">Presentations</a></li>
-          <li><a href="#works">Works</a></li>
-          <li><a href="#publications">Publications</a></li>
-          <li><a href="#certifications">Certifications</a></li>
-          <li><a href="#contact">Contact</a></li>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="site-title">秋元 健史</a>
+      <nav class="site-nav" aria-label="サイト内ナビゲーション">
+        <ul>
+          <li><a href="index.html" aria-current="page">Top</a></li>
+          <li><a href="presentations/index.html">Presentations</a></li>
+          <li><a href="profile/index.html">Profile</a></li>
+          <li class="nav-divider" aria-hidden="true"></li>
+          <li><a href="#contact" class="nav-jump">Contact ↓</a></li>
         </ul>
       </nav>
-
-      <!-- Mobile Nav (details/summary) -->
-      <details class="nav-mobile" id="mobile-nav">
-        <summary aria-label="ナビゲーションメニューを開く">
-          <span class="hamburger-icon" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </span>
-        </summary>
-        <nav aria-label="モバイルナビゲーション">
-          <ul class="nav-list-mobile">
-            <li><a href="#about">About</a></li>
-            <li><a href="#presentations">Presentations</a></li>
-            <li><a href="#works">Works</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#certifications">Certifications</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
-      </details>
     </div>
   </header>
 
-  <main id="main">
-    <!-- ===== Hero ===== -->
-    <section id="hero" class="hero-section">
-      <div class="hero-content">
-        <div class="hero-avatar" aria-hidden="true">
-          <!-- プロフィール画像: <img src="photo.jpg" alt="YOUR_NAMEの顔写真"> に差し替え -->
-          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img"
-            aria-label="プロフィール画像プレースホルダー">
-            <circle cx="60" cy="60" r="60" fill="#E2E8F0" />
-            <circle cx="60" cy="45" r="20" fill="#94A3B8" />
-            <ellipse cx="60" cy="90" rx="35" ry="22" fill="#94A3B8" />
-          </svg>
-        </div>
-        <!-- ★差し替え: 表示名・肩書き・キャッチコピー -->
-        <h1 class="hero-name"><span class="ja">秋元健史</span>(Akimoto Takeshi)</h1>
-        <p class="hero-title">PhD Student — Coastal Ecology & Data Science</p>
-        <p class="hero-tagline">沿岸環境を、データ駆動で捉える</p>
-        <div class="hero-links">
-          <a href="https://github.com/akitakeke" target="_blank" rel="noopener noreferrer" class="hero-link-btn"
-            aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            GitHub
-          </a>
-          <!-- ★差し替え: YOUR_ID → Google Scholar ユーザーID -->
-          <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener noreferrer"
-            class="hero-link-btn" aria-label="Google Scholar">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
-              <path
-                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z" />
-            </svg>
-            Scholar
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== About ===== -->
-    <section id="about" class="section section-alt">
-      <div class="container">
-        <h2 class="section-heading" data-ja="自己紹介">About</h2>
-        <p class="about-catch">フィールドデータ × 統計モデル → 沿岸生態系の因果構造を可視化</p>
-        <div class="about-content">
-          <p>
-            東北大学に所属する博士課程学生です。
-            沿岸海域における環境と生物の関係を、
-            因果分析や統計モデリングなどの手法で研究しています。
-          </p>
-          <p>
-            フィールド調査で得られる多変量データと統計を組み合わせ、
-            生態系メカニズムの因果関係の可能性を探索します。
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-name">
+      <div class="hero-intro">
+        <div class="hero-identity">
+          <h1 id="hero-name" class="hero-name">秋元 健史</h1>
+          <p class="hero-name-en" lang="en">Akimoto Takeshi</p>
+          <p class="hero-affiliation">
+            東北大学 博士課程・環境・地球科学国際共同大学院プログラム（GP-EES）<br>
+            <span lang="en">PhD Student, Tohoku University (GP-EES)</span>
           </p>
         </div>
-        <div class="skill-tags" aria-label="専門分野・スキル">
-          <span class="tag">沿岸環境</span>
-          <span class="tag">因果分析</span>
-          <span class="tag">データサイエンス</span>
-          <span class="tag">データ分析</span>
-          <span class="tag">Python</span>
-          <span class="tag">R</span>
+
+        <div class="hero-statement">
+          <p class="hero-lead">
+            フィールドデータと統計モデリングをもとに、沿岸・湿地における環境と生物のつながりの解明、およびより良い環境生態系管理に向けた研究を行っています。
+          </p>
+          <p class="hero-lead-en" lang="en">
+            Studying environment–organism connections and environmental ecosystem management in coastal and wetland systems through field observations and statistical modeling.
+          </p>
+          <p class="hero-links">
+            <a href="https://orcid.org/0009-0005-7584-1239" target="_blank" rel="noopener noreferrer">ORCID</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="https://github.com/akitakeke" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <span class="sep" aria-hidden="true">/</span>
+            <a href="profile/index.html">プロフィール・経歴ページへ →</a>
+          </p>
         </div>
       </div>
+
+      <figure class="hero-figure">
+        <img src="hero-landscape.jpg" alt="" width="1281" height="400" decoding="async">
+      </figure>
     </section>
 
-    <!-- ===== Conference Presentations ===== -->
-    <section id="presentations" class="section">
-      <div class="container">
-        <h2 class="section-heading" data-ja="学会発表">Conference Presentations</h2>
-        <p class="section-intro">直近に参加した学会発表です。</p>
-        <ul id="presentations-list" class="presentations-list">
-          <!-- JS (script.js) の presentations[] 配列から自動生成されます -->
-        </ul>
+    <!-- Research Areas -->
+    <section id="research" class="section section-grid" aria-labelledby="research-heading">
+      <div class="section-rail">
+        <h2 id="research-heading" class="section-heading">
+          研究分野
+          <span class="heading-en" lang="en">Research Areas</span>
+        </h2>
+      </div>
+      <div class="section-content">
+        <dl class="plain-dl">
+          <div class="plain-dl-row">
+            <dt>沿岸・湿地の環境と生態系管理 <span class="sub-en" lang="en">Coastal &amp; Wetland Environmental Management</span></dt>
+            <dd>
+              沿岸海域や湿地における環境と生物のつながり、およびその環境生態系管理に関心があります。
+              <span class="desc-en" lang="en">Environment–organism connections and environmental ecosystem management in coastal and wetland systems.</span>
+            </dd>
+          </div>
+          <div class="plain-dl-row">
+            <dt>因果探索・統計モデリング <span class="sub-en" lang="en">Causal Discovery &amp; Statistical Modeling</span></dt>
+            <dd>
+              観測データから環境や管理に関わる要因の関係を探索するための統計手法に関心があります。
+              <span class="desc-en" lang="en">Statistical methods for exploring relationships among environmental, management, and biological variables in observational data.</span>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- ===== Works ===== -->
-    <section id="works" class="section section-alt">
-      <div class="container">
-        <h2 class="section-heading" data-ja="制作物">Works</h2>
-        <div id="works-grid" class="works-grid">
-          <!-- JS (script.js) の works[] 配列から自動生成されます -->
-        </div>
+    <!-- Publications & Preprints -->
+    <section id="publications" class="section section-grid" aria-labelledby="publications-heading">
+      <div class="section-rail">
+        <h2 id="publications-heading" class="section-heading">
+          論文・プレプリント
+          <span class="heading-en" lang="en">Publications &amp; Preprints</span>
+        </h2>
+      </div>
+      <div class="section-content">
+        <h3 class="sub-heading">査読付き論文 <span class="sub-en" lang="en">Peer-Reviewed Articles</span></h3>
+        <ol class="entry-list">
+          <li class="entry-item">
+            <time class="entry-date" datetime="2024">2024</time>
+            <div class="entry-body">
+              <p class="entry-title" lang="en">
+                Testing combined effects of environmental trace metals/arsenic and marine trophic status on the bioaccumulation in Pacific oysters: Insights from 22-site field samplings
+              </p>
+              <p class="entry-authors" lang="en">
+                Zhongcheng Wang, <strong class="author-self">Takeshi Akimoto</strong>, Tingting Yue, Yuji Hatakeyama, Chikako Maruo, Gissela Pascual, Megumu Fujibayashi, Takashi Sakamaki
+              </p>
+              <p class="entry-meta" lang="en">
+                Marine Pollution Bulletin, Vol. 207, 116827 · Peer-reviewed (Co-author) ·
+                <a href="https://doi.org/10.1016/j.marpolbul.2024.116827" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.marpolbul.2024.116827</a>
+              </p>
+            </div>
+          </li>
+        </ol>
+
+        <h3 class="sub-heading">プレプリント（査読前） <span class="sub-en" lang="en">Preprints (Not Peer-Reviewed)</span></h3>
+        <ol class="entry-list">
+          <li class="entry-item">
+            <time class="entry-date" datetime="2026">2026</time>
+            <div class="entry-body">
+              <p class="entry-title" lang="en">
+                Application of Bayesian networks to reveal the response mechanisms of Pacific oysters' physical and chemical properties to coastal environmental variations
+              </p>
+              <p class="entry-authors" lang="en">
+                <strong class="author-self">Takeshi Akimoto</strong>, Hikaru Saito, Tingting Yue, Zhongcheng Wang, Yuji Hatakeyama, Munehiro Nomura, Megumu Fujibayashi, Takashi Sakamaki
+              </p>
+              <p class="entry-meta" lang="en">
+                Preprint (Not peer-reviewed), SSRN Electronic Journal ·
+                <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7583703" target="_blank" rel="noopener noreferrer">SSRN</a> ·
+                <a href="https://doi.org/10.2139/ssrn.7583703" target="_blank" rel="noopener noreferrer">DOI: 10.2139/ssrn.7583703</a>
+              </p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ===== Publications ===== -->
-    <section id="publications" class="section">
-      <div class="container">
-        <h2 class="section-heading" data-ja="論文・プレプリント">Publications &amp; Preprints</h2>
-        <p class="section-intro">査読付き論文・プレプリントおよび研究者プロフィールページです。</p>
-        <h3 class="pub-group-heading">Peer-Reviewed Articles <span class="ja">（査読付き論文）</span></h3>
-        <ul id="peer-reviewed-list" class="publications-list">
-          <!-- JS (script.js) の publications[] 配列から自動生成されます -->
-        </ul>
-        <h3 class="pub-group-heading">Preprints <span class="ja">（プレプリント・査読前）</span></h3>
-        <ul id="preprints-list" class="publications-list">
-          <!-- JS (script.js) の publications[] 配列から自動生成されます -->
-        </ul>
-        <div class="pub-links">
-          <!-- Google Scholar -->
-          <a href="https://scholar.google.com/citations?user=YOUR_ID" target="_blank" rel="noopener noreferrer"
-            class="pub-link-card reveal">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32" aria-hidden="true">
-              <path
-                d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z" />
-            </svg>
-            <span class="pub-link-name">Google Scholar</span>
-            <span class="pub-link-status">論文投稿準備中</span>
-          </a>
-          <!-- ORCID -->
-          <a href="https://orcid.org/0009-0005-7584-1239" target="_blank" rel="noopener noreferrer" class="pub-link-card reveal">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32" aria-hidden="true">
-              <path
-                d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378a.87.87 0 110 1.74.87.87 0 010-1.74zm-.78 3.291h1.56v11.735H6.59V7.669zm3.921 0h4.21c4.518 0 6.281 3.012 6.281 5.867 0 3.282-2.378 5.868-6.345 5.868h-4.146V7.669zm1.56 1.39v8.955h2.524c3.2 0 4.847-2.07 4.847-4.478 0-2.408-1.583-4.477-4.72-4.477h-2.65z" />
-            </svg>
-            <span class="pub-link-name">ORCID</span>
-            <span class="pub-link-status">0009-0005-7584-1239</span>
-          </a>
-        </div>
+    <!-- Recent Presentations -->
+    <section id="presentations" class="section section-grid" aria-labelledby="presentations-heading">
+      <div class="section-rail">
+        <h2 id="presentations-heading" class="section-heading">
+          最近の学会発表
+          <span class="heading-en" lang="en">Recent Presentations</span>
+        </h2>
+      </div>
+      <div class="section-content">
+        <ol class="entry-list">
+          <li class="entry-item">
+            <time class="entry-date" datetime="2026-06">2026年6月</time>
+            <div class="entry-body">
+              <p class="entry-title" lang="en">
+                Analysis of the Relationships Between Environmental Factors and Pacific Oyster Traits Using Bayesian Networks
+              </p>
+              <p class="entry-authors" lang="en">
+                <strong class="author-self">Takeshi Akimoto</strong>, Hikaru Saito, Chikako Maruo, Takashi Sakamaki
+              </p>
+              <p class="entry-meta" lang="en">
+                Earth, Sea and Sky XII: Workshop for International Joint Graduate Program &amp; Core Research Cluster in Earth and Environmental Sciences · Poster
+              </p>
+            </div>
+          </li>
+          <li class="entry-item">
+            <time class="entry-date" datetime="2026-03">2026年3月</time>
+            <div class="entry-body">
+              <p class="entry-title">
+                ベイジアンネットワークに基づく、マガキ成育・体組成に対する環境因子の影響の解析
+              </p>
+              <p class="entry-authors">
+                <strong class="author-self">秋元健史</strong>、齋藤輝、丸尾知佳子、坂巻隆史
+              </p>
+              <p class="entry-meta">
+                第60回 日本水環境学会年会 · 口頭発表およびポスター発表 · クリタ賞 受賞
+              </p>
+            </div>
+          </li>
+          <li class="entry-item">
+            <time class="entry-date" datetime="2026-02">2026年2月</time>
+            <div class="entry-body">
+              <p class="entry-title" lang="en">
+                Linking Coastal Environmental Drivers to Pacific Oyster Condition via Causal Analysis with Bayesian Networks
+              </p>
+              <p class="entry-authors" lang="en">
+                <strong class="author-self">Takeshi Akimoto</strong>, Hikaru Saito, Yuji Hatakeyama, Megumu Fujibayashi, Takashi Sakamaki
+              </p>
+              <p class="entry-meta" lang="en">
+                Ocean Science Meeting 2026 (OSM 2026) · Poster
+              </p>
+            </div>
+          </li>
+        </ol>
+        <p class="section-more">
+          <a href="presentations/index.html">学会発表一覧ページを見る（筆頭発表 全8件） →</a>
+        </p>
       </div>
     </section>
 
-    <!-- ===== Certifications ===== -->
-    <section id="certifications" class="section section-alt">
-      <div class="container">
-        <h2 class="section-heading" data-ja="資格・認定">Certifications</h2>
-        <p class="section-intro">取得した資格・デジタルバッジです。</p>
-        <div id="certifications-grid" class="certifications-grid">
-          <!-- JS (script.js) から自動生成されます -->
-        </div>
+    <!-- Works -->
+    <section id="works" class="section section-grid" aria-labelledby="works-heading">
+      <div class="section-rail">
+        <h2 id="works-heading" class="section-heading">
+          制作物・公開コード
+          <span class="heading-en" lang="en">Works</span>
+        </h2>
+      </div>
+      <div class="section-content">
+        <p class="prose-line">
+          現在、研究関連の解析コードやツール、プロジェクトを整理中です。公開可能なものは
+          <a href="https://github.com/akitakeke" target="_blank" rel="noopener noreferrer">GitHub</a>
+          に順次掲載予定です。
+        </p>
       </div>
     </section>
 
-    <!-- ===== Contact ===== -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 class="section-heading" data-ja="お問い合わせ">Contact</h2>
-        <p class="contact-text">ご質問等のご連絡は、下記フォームよりお気軽にどうぞ。</p>
-        <!-- ★差し替え: YOUR_GOOGLE_FORM_ID → Google Form の ID -->
-        <a href="https://forms.gle/yiVmteLbdwAGUNQ86" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          お問い合わせフォームを開く
-        </a>
+    <!-- Contact -->
+    <section id="contact" class="section section-grid" aria-labelledby="contact-heading">
+      <div class="section-rail">
+        <h2 id="contact-heading" class="section-heading">
+          お問い合わせ
+          <span class="heading-en" lang="en">Contact</span>
+        </h2>
+      </div>
+      <div class="section-content">
+        <p class="prose-line">
+          研究に関するお問い合わせは、以下のフォームよりご連絡ください。
+        </p>
+        <p class="desc-en" lang="en">
+          For research inquiries, please use the contact form below.
+        </p>
+        <p class="contact-action">
+          <a href="https://forms.gle/yiVmteLbdwAGUNQ86" target="_blank" rel="noopener noreferrer">お問い合わせフォームを開く（Google フォーム） ↗</a>
+        </p>
       </div>
     </section>
   </main>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-links" aria-label="SNSリンク">
-        <!-- ★差し替え: Footer の SNS リンク URL を書き換え。不要なリンクは <a> タグごと削除 -->
-        <a href="https://github.com/akitakeke" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
-            <path
-              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-          </svg>
-        </a>
-        <a href="https://note.com/YOUR_ID" target="_blank" rel="noopener noreferrer" aria-label="note">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
-            <path
-              d="M22.904 6.748c-.547-1.647-1.885-2.676-3.468-2.676-.273 0-.553.034-.834.102-.803.194-1.51.618-2.127 1.1a8.801 8.801 0 00-.578.488c-.09-.078-.182-.152-.277-.224-.71-.535-1.562-.886-2.476-.886-.383 0-.773.068-1.158.213-1.872.706-2.876 2.618-2.876 4.318v.286c-1.163.157-2.158.586-2.923 1.324C5.205 11.77 4.7 13.12 4.7 14.612c0 1.803.762 3.381 2.027 4.292.985.71 2.195.996 3.39.996h7.583c1.68 0 3.136-.614 4.085-1.724.827-.965 1.315-2.282 1.315-3.73 0-1.24-.397-2.404-1.023-3.3a6.34 6.34 0 00-.536-.656c.29-.618.496-1.276.543-1.977.047-.701-.058-1.398-.362-2.032a4.473 4.473 0 00-.818-1.133z" />
-          </svg>
-        </a>
-      </div>
-      <!-- ★差し替え: YOUR_NAME -->
-      <p class="footer-copy">&copy; 2026 TAKESHI AKIMOTO. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-links">
+        <a href="presentations/index.html">Presentations</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="profile/index.html">Profile</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="https://orcid.org/0009-0005-7584-1239" target="_blank" rel="noopener noreferrer">ORCID</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <a href="https://github.com/akitakeke" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+      <p class="footer-copy" lang="en">&copy; 2026 Takeshi Akimoto</p>
     </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 
 </html>
