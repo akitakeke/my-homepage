@@ -19,7 +19,7 @@
   --font-sans:  "Hiragino Sans", "Hiragino Kaku Gothic ProN", "BIZ UDPGothic", "Yu Gothic", Meiryo, sans-serif;
 
   --max-width:  1000px;
-  --rail-width: 230px;
+  --rail-width: 248px;
 }
 
 /* --- Reset & Base --- */
@@ -187,7 +187,7 @@ time {
 
 .hero-intro {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.15fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: 28px 56px;
   align-items: start;
 }
@@ -217,6 +217,11 @@ time {
   color: var(--muted);
 }
 
+.hero-affiliation-en {
+  display: block;
+  margin-top: 4px;
+}
+
 .hero-statement {
   padding-top: 6px;
 }
@@ -224,21 +229,32 @@ time {
 .hero-lead {
   font-size: 1.02rem;
   line-height: 1.9;
-  max-width: 36em;
+  max-width: 34em;
   color: var(--ink);
+  word-break: auto-phrase;
+  text-wrap: pretty;
   margin-bottom: 12px;
 }
 
 .hero-lead-en {
   font-size: 0.92rem;
   line-height: 1.65;
-  max-width: 60ch;
+  max-width: 58ch;
   color: var(--muted);
+  text-wrap: pretty;
   margin-bottom: 24px;
 }
 
 .hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
   font-size: 0.92rem;
+}
+
+.hero-links a {
+  white-space: nowrap;
 }
 
 .hero-figure {
@@ -326,6 +342,10 @@ time {
 }
 
 .sub-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
   font-size: 0.95rem;
   font-weight: 400;
   color: var(--ink);
@@ -343,7 +363,6 @@ time {
   font-size: 0.88em;
   font-weight: 400;
   color: var(--muted);
-  margin-left: 0.45em;
 }
 
 .desc-en {
@@ -352,11 +371,14 @@ time {
   line-height: 1.6;
   color: var(--muted);
   max-width: 62ch;
+  text-wrap: pretty;
   margin-top: 5px;
 }
 
 .prose-line {
   max-width: 38em;
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
 
 /* ============================================================
@@ -372,13 +394,22 @@ time {
   font-size: 1.02rem;
   font-weight: 400;
   color: var(--ink);
-  margin-bottom: 6px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+}
+
+.plain-dl-row dt .sub-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.86rem;
 }
 
 .plain-dl-row dd {
   font-size: 0.95rem;
   color: var(--muted);
   max-width: 38em;
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
 
 .timeline-dl {
@@ -389,18 +420,26 @@ time {
 
 .timeline-dl-row {
   display: grid;
-  grid-template-columns: 11.5em minmax(0, 1fr);
+  grid-template-columns: 9.5em minmax(0, 1fr);
   gap: 4px 24px;
-  align-items: baseline;
+  align-items: start;
 }
 
 .timeline-dl-row dt {
-  font-size: 0.92rem;
-  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.timeline-dl-row dt .sub-en {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.82rem;
 }
 
 .timeline-dl-row dd {
   font-size: 0.98rem;
+  line-height: 1.55;
   color: var(--ink);
   min-width: 0;
 }
@@ -436,6 +475,8 @@ time {
   font-weight: 400;
   line-height: 1.65;
   color: var(--ink);
+  word-break: auto-phrase;
+  text-wrap: pretty;
   margin-bottom: 5px;
   overflow-wrap: anywhere;
 }
@@ -443,6 +484,7 @@ time {
 .entry-title[lang="en"] {
   line-height: 1.55;
   max-width: 64ch;
+  word-break: normal;
 }
 
 .entry-authors {
@@ -459,9 +501,13 @@ time {
 
 .entry-meta {
   font-size: 0.88rem;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .section-more {
@@ -474,6 +520,8 @@ time {
    ============================================================ */
 .prose {
   max-width: 38em;
+  word-break: auto-phrase;
+  text-wrap: pretty;
 }
 
 .prose p + p {
@@ -503,6 +551,7 @@ time {
 .meta-inline-row dd {
   color: var(--ink);
   max-width: 38em;
+  word-break: auto-phrase;
 }
 
 .simple-list {
@@ -513,11 +562,19 @@ time {
 
 .simple-list li {
   max-width: 38em;
+  word-break: auto-phrase;
+}
+
+.item-title {
+  color: var(--ink);
+  line-height: 1.65;
 }
 
 .item-note {
   font-size: 0.94rem;
   color: var(--muted);
+  word-break: auto-phrase;
+  text-wrap: pretty;
   margin-top: 8px;
 }
 
@@ -532,7 +589,7 @@ time {
 
 .cert-item {
   display: grid;
-  grid-template-columns: 8.5em minmax(0, 1fr);
+  grid-template-columns: 9em minmax(0, 1fr);
   gap: 6px 24px;
   align-items: start;
 }
